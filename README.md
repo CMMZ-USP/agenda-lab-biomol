@@ -15,7 +15,7 @@ Entre com a sua conta **@usp.br**. A agenda funciona no computador e no celular;
 3. Sem check-in, a reserva é liberada para os colegas e conta como **falta**.
 4. **3 faltas no semestre** bloqueiam novas reservas por **7 dias**.
 5. Não vai usar? **Cancele pelo app** antes do fim do prazo de check-in. Cancelar não conta falta.
-6. Dúvidas, cadastro e problemas: procure a equipe técnica do laboratório.
+6. Ainda não tem cadastro? Abra a agenda e clique em **Solicitar acesso**. Dúvidas e problemas: procure a equipe técnica do laboratório.
 
 ## Guias
 
