@@ -1,6 +1,6 @@
 # Guia da equipe técnica – Agenda do Laboratório de Biologia Molecular (MZUSP)
 
-Versão 1.1 · 30/11/2026 · Responsável pelo sistema: Joyce Prado
+Versão 1.2 · 30/11/2026 · Responsável pelo sistema: Joyce Prado
 
 Este guia explica como usar e administrar a agenda de bancadas e equipamentos. Ele está organizado por tarefa: consulte o índice e vá direto ao que precisa. Os trechos marcados com **\[A DEFINIR\]** dependem de uma decisão da coordenação do laboratório.
 
@@ -161,6 +161,7 @@ Nos equipamentos por hora, o usuário escolhe a duração ou um programa cadastr
 - Percorrer as reservas **verdes**: o recurso está de fato em uso? Se não houver ninguém e a tolerância tiver passado \[A DEFINIR, seção 13\], usar **Registrar falta** (seção 6.4).
 - Reservas **laranjas** não precisam de ação: o sistema libera sozinho quando o prazo vence.
 - Atender pedidos de ajuste: mover, reservar em nome de alguém, cancelar.
+- Avaliar as solicitações de acesso pendentes na aba Administração (seção 6.9).
 
 ### No fim do dia
 
@@ -227,6 +228,17 @@ A falta deixa de contar, e a suspensão é recalculada na hora. Critérios de ab
 
 A aba **Administração** mostra, para cada usuário com faltas no semestre, o número de faltas e, se for o caso, até quando está suspenso. Logo abaixo está a lista de todas as faltas do semestre, inclusive as abonadas.
 
+
+### 6.9 Aprovar ou recusar solicitações de acesso
+
+Quem ainda não está cadastrado vê, ao abrir o app, o botão **Solicitar acesso**. A pessoa informa nome completo, vínculo, orientador(a) e atividades previstas; o e-mail USP é registrado automaticamente. A equipe técnica (todos os admin e o EMAIL_RESPONSAVEL da aba Config) recebe um e-mail a cada pedido.
+
+1. Abra a aba **Administração**. As solicitações pendentes aparecem no topo.
+2. Confira o nome, o e-mail, o vínculo e o orientador(a).
+3. Clique em **Aprovar** ou em **Recusar** (com confirmação).
+
+Ao aprovar, a pessoa é incluída na aba Usuarios como **aluno**, ativa, e recebe um e-mail de acesso liberado com o link do app. Se o e-mail já existia com Ativo = NAO, ele é reativado. Ao recusar, a pessoa recebe um e-mail pedindo que procure a equipe técnica; ela pode enviar um novo pedido depois. Todas as solicitações ficam registradas na aba **Solicitacoes** da planilha, com quem avaliou e quando. Critérios de aprovação: [A DEFINIR, seção 13].
+
 ## 7. Administração pela planilha
 
 As abas da planilha e o que cada uma controla:
@@ -239,6 +251,7 @@ As abas da planilha e o que cada uma controla:
 | Reservas       | Todas as reservas e o histórico                     | Ninguém à mão, salvo correções pontuais |
 | Bloqueios      | Feriados, recessos, manutenções                     | Equipe                                  |
 | Programas      | Protocolos com duração                              | Equipe                                  |
+| Solicitacoes | Pedidos de acesso e quem os avaliou | Ninguém à mão (use a aba Administração do app) |
 | Relatório AAAA | Gerada pelo menu; pode ser apagada e gerada de novo | Ninguém                                 |
 
 As mudanças feitas na planilha valem na hora. Basta recarregar o app.
@@ -252,7 +265,7 @@ As mudanças feitas na planilha valem na hora. Basta recarregar o app.
 | Papel  | aluno ou admin (lista suspensa)                                          |
 | Ativo  | SIM ou NAO (lista suspensa)                                              |
 
-**Novo usuário:** acrescente uma linha no fim da lista e envie o link do app à pessoa. **Saída do laboratório:** mude Ativo para NAO. Não apague a linha, para preservar o histórico. **Pesquisadores visitantes e técnicos de outros laboratórios** entram como aluno, desde que tenham conta USP.
+**Novo usuário:** o caminho preferencial é a pessoa usar **Solicitar acesso** no app e a equipe aprovar (seção 6.9). Também é possível acrescentar uma linha no fim da lista à mão e enviar o link do app à pessoa. **Saída do laboratório:** mude Ativo para NAO. Não apague a linha, para preservar o histórico. **Pesquisadores visitantes e técnicos de outros laboratórios** entram como aluno, desde que tenham conta USP.
 
 ### 7.2 Aba Recursos
 
@@ -376,7 +389,7 @@ O QR funciona só com a conta USP do usuário e só quando ele tem uma reserva c
 
 | Situação                                                  | Causa provável                                                                                             | Solução                                                                                                           |
 |-----------------------------------------------------------|------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------|
-| Usuário vê "seu e-mail não está cadastrado"               | E-mail ausente ou diferente na aba Usuarios; ou navegador com outra conta Google                           | Comparar o e-mail exibido no aviso com a aba Usuarios; pedir que abra o link em janela anônima só com a conta USP |
+| Usuário vê "seu e-mail não está cadastrado"               | E-mail ausente ou diferente na aba Usuarios; ou navegador com outra conta Google                           | Comparar o e-mail exibido no aviso com a aba Usuarios; pedir que abra o link em janela anônima só com a conta USP; se não estiver cadastrado, que use Solicitar acesso |
 | Usuário não recebeu o lembrete                            | E-mail na caixa de spam ou de promoções; reserva feita depois do horário do lembrete; cota diária esgotada | Pedir que procure no spam e marque como "não é spam"; verificar a cota pelo menu                                  |
 | O link de check-in do e-mail diz "prazo encerrado"        | Passaram 60 minutos do início                                                                              | A reserva vira falta. Se houver justificativa, abonar (seção 6.7)                                                 |
 | O link de check-in diz "check-in ainda não aberto"        | Faltam mais de 30 minutos para o início                                                                    | Tentar de novo mais perto do horário                                                                              |
@@ -415,6 +428,7 @@ O sistema dá à equipe ferramentas de exceção. Para que sejam usadas de forma
 | Reserva em nome de usuários       | Quando a equipe reserva por um aluno (pedido por e-mail? só casos excepcionais?) e se reservas de longo prazo exigem justificativa        | \[A DEFINIR\] |
 | Prioridade em conflitos           | Há preferência em algum caso (prazo de defesa, equipamento comprado por um projeto específico, cursos)?                                   | \[A DEFINIR\] |
 | Usuários externos                 | Pessoas sem conta USP podem usar o laboratório? Como reservam?                                                                            | \[A DEFINIR\] |
+| Aprovação de acesso | Quem aprova as solicitações e com que critério (vínculo com projeto do laboratório? aval do(a) orientador(a)?) | \[A DEFINIR\] |
 
 ## 14. Contatos
 

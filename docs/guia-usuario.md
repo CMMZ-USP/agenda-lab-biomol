@@ -1,6 +1,6 @@
 # Guia do usuário – Agenda do Laboratório de Biologia Molecular (MZUSP)
 
-Versão 1.1 · 30/11/2026
+Versão 1.2 · 30/11/2026
 
 As reservas de bancadas, capelas e equipamentos do laboratório passam a ser feitas pelo app da agenda, e a planilha antiga deixa de valer. Este guia explica como acessar, reservar, fazer check-in e cancelar, e quais são as regras de uso.
 
@@ -22,7 +22,8 @@ As reservas de bancadas, capelas e equipamentos do laboratório passam a ser fei
 Se aparecer "Seu e-mail (...) não está cadastrado":
 
 - Confira se o e-mail mostrado no aviso é o seu e-mail USP. Se o navegador estiver conectado a várias contas Google, abra o link numa **janela anônima** e entre só com a conta USP.
-- Se o e-mail estiver certo, peça à equipe técnica para cadastrar você. Enquanto isso, você pode consultar a agenda, mas não reservar.
+- Se o e-mail estiver certo, clique em **Solicitar acesso**, no próprio aviso. Preencha nome completo, vínculo (IC, mestrado, doutorado etc.), orientador(a) e, se quiser, as atividades previstas, e clique em **Enviar**. O e-mail USP é registrado automaticamente.
+- A equipe técnica recebe o pedido e, quando ele for aprovado, você recebe um e-mail de "Acesso liberado". Enquanto isso, você pode consultar a agenda, mas não reservar.
 
 ## 2. Entendendo a agenda
 
