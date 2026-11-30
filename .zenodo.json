@@ -1,0 +1,25 @@
+{
+  "title": "Agenda do Laboratório de Biologia Molecular (MZUSP)",
+  "description": "Sistema de agendamento de bancadas e equipamentos em Google Apps Script, com check-in, liberação automática de reservas sem uso, controle de faltas e relatório anual de uso. Desenvolvido no Centro de Museômica do Museu de Zoologia da Universidade de São Paulo (CMMZ-USP).",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Prado, Joyce Rodrigues do",
+      "affiliation": "Museu de Zoologia da Universidade de São Paulo",
+      "orcid": "0000-0000-0000-0000"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "laboratory management",
+    "equipment booking",
+    "Google Apps Script",
+    "CMMZ-USP"
+  ],
+  "communities": [
+    {
+      "identifier": "cmmz-usp"
+    }
+  ],
+  "notes": "Financiamento: FAPESP, processo nº 2022/11560-6 (EMU — Equipamentos Multiusuários)."
+}

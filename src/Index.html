@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<style>
+  :root { --azul:#1a5fb4; --azul-claro:#e7effa; --verde:#1b7f3b; --verde-claro:#e3f3e7; --cinza:#f1f1f1;
+          --borda:#d6d6d6; --texto:#222; --suave:#6b6b6b; --vermelho:#b3261e; }
+  * { box-sizing:border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; color:var(--texto); margin:0; background:#fafafa; font-size:14px; }
+  header { background:var(--azul); color:#fff; padding:12px 16px; }
+  header h1 { font-size:17px; margin:0 0 4px; }
+  header .usuario { font-size:13px; opacity:.9; }
+  .aviso { padding:8px 16px; font-size:13px; }
+  .aviso.erro { background:#fdecea; color:var(--vermelho); }
+  .aviso.info { background:#fff6db; color:#6b5200; }
+  nav.abas { display:flex; gap:4px; padding:8px 16px 0; background:#fff; border-bottom:1px solid var(--borda); }
+  nav.abas button { border:none; background:none; padding:10px 14px; font-size:14px; cursor:pointer; border-bottom:3px solid transparent; color:var(--suave); }
+  nav.abas button.ativa { color:var(--azul); border-bottom-color:var(--azul); font-weight:bold; }
+  main { padding:12px 16px 40px; }
+  .barra { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px; }
+  .barra .titulo { font-weight:bold; min-width:170px; text-align:center; }
+  .btn { border:1px solid var(--borda); background:#fff; border-radius:6px; padding:7px 12px; cursor:pointer; font-size:13px; }
+  .btn:disabled { opacity:.4; cursor:default; }
+  .btn.prim { background:var(--azul); border-color:var(--azul); color:#fff; }
+  .btn.perigo { color:var(--vermelho); border-color:var(--vermelho); }
+  .btn.sel { background:var(--azul-claro); border-color:var(--azul); color:var(--azul); font-weight:bold; }
+  .grade { overflow-x:auto; background:#fff; border:1px solid var(--borda); border-radius:6px; }
+  table { border-collapse:collapse; width:100%; }
+  th, td { border:1px solid var(--borda); padding:0; text-align:center; font-size:12px; }
+  th { background:#f6f8fb; padding:6px 4px; font-weight:bold; }
+  th.rec, td.rec { text-align:left; padding:6px 8px; white-space:nowrap; background:#fff; position:sticky; left:0; z-index:1; font-weight:bold; }
+  td.cel { height:40px; min-width:76px; cursor:default; padding:2px 4px; line-height:1.2; font-weight:bold; }
+  td.livre { cursor:pointer; color:#1b7f3b; background:#fff; box-shadow:inset 0 0 0 2px #8fd19e; font-weight:normal; }
+  td.livre:hover { background:#e3f3e7; }
+  td.ocupada { background:#f59e0b; color:#1f1300; }
+  td.minha { background:#1a5fb4; color:#fff; cursor:pointer; }
+  td.presente { background:#1b7f3b; color:#fff; }
+  td.minha.presente { background:#1b7f3b; box-shadow:inset 6px 0 0 #0b3d91; }
+  td.bloq { background:repeating-linear-gradient(45deg,#4a4f55,#4a4f55 6px,#5f656c 6px,#5f656c 12px); color:#fff; font-size:11px; }
+  td.indisp { background:#f3f3f3; color:#c4c4c4; font-weight:normal; }
+  td.admin-clic { cursor:pointer; }
+  td.admin-clic:hover { outline:2px solid #0b3d91; outline-offset:-2px; }
+  .legenda { display:flex; flex-wrap:wrap; gap:12px; font-size:12px; color:var(--texto); margin-top:8px; }
+  .legenda span::before { content:''; display:inline-block; width:14px; height:14px; margin-right:5px; vertical-align:-3px; border-radius:2px; }
+  .lg-livre::before { background:#fff; box-shadow:inset 0 0 0 2px #8fd19e; } .lg-minha::before { background:#1a5fb4; }
+  .lg-oc::before { background:#f59e0b; } .lg-pres::before { background:#1b7f3b; }
+  .lg-bl::before { background:repeating-linear-gradient(45deg,#4a4f55,#4a4f55 3px,#5f656c 3px,#5f656c 6px); }
+  .cartao { background:#fff; border:1px solid var(--borda); border-radius:6px; padding:10px 12px; margin-bottom:8px;
+            display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+  .cartao .info b { display:block; margin-bottom:2px; }
+  .cartao .info small { color:var(--suave); }
+  .tag { font-size:11px; padding:2px 8px; border-radius:10px; background:var(--cinza); }
+  .tag.ATIVA { background:var(--azul-claro); color:var(--azul); }
+  .tag.PRESENTE { background:var(--verde-claro); color:var(--verde); }
+  .tag.FALTA { background:#fdecea; color:var(--vermelho); }
+  .situacao { background:#fff; border:1px solid var(--borda); border-radius:6px; padding:10px 12px; margin-bottom:12px; }
+  .modal-fundo { position:fixed; inset:0; background:rgba(0,0,0,.35); display:none; align-items:center; justify-content:center; z-index:10; }
+  .modal { background:#fff; border-radius:8px; padding:18px; width:min(92vw,380px); }
+  .modal h3 { margin:0 0 8px; font-size:16px; }
+  .modal p { margin:6px 0; }
+  .modal input { width:100%; padding:8px; border:1px solid var(--borda); border-radius:6px; margin:6px 0 12px; font-size:14px; }
+  .modal .acoes { display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; }
+  #toast { position:fixed; bottom:16px; left:50%; transform:translateX(-50%); background:#333; color:#fff; padding:10px 16px;
+           border-radius:6px; display:none; max-width:92vw; z-index:20; font-size:13px; }
+  #toast.erro { background:var(--vermelho); }
+  .carregando { color:var(--suave); padding:20px; text-align:center; }
+  .vazio { color:var(--suave); padding:10px 0; }
+  .modal { max-height:90vh; overflow-y:auto; width:min(94vw,420px); }
+  .modal select, .modal input[type=date] { width:100%; padding:8px; border:1px solid var(--borda); border-radius:6px; margin:4px 0 10px; font-size:14px; background:#fff; }
+  .modal label { font-size:12px; color:var(--suave); display:block; }
+  .instrucoes { background:#fff6db; border-left:4px solid #e0a800; padding:8px 10px; font-size:13px; margin:8px 0; white-space:pre-wrap; }
+  .admin-badge { background:#0b3d91; color:#fff; font-size:11px; padding:2px 8px; border-radius:10px; margin-left:6px; }
+  .tag.ABONADA { background:#eee; color:#555; }
+  .tag.CANCELADA { background:#eee; color:#777; }
+  table.lista { background:#fff; }
+  table.lista td, table.lista th { padding:6px 8px; text-align:left; font-size:13px; }
+  h3.secao { font-size:15px; margin:18px 0 8px; }
+  .resumo-fim { font-size:13px; color:var(--azul); margin:-4px 0 10px; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="nomeLab">Agenda do laboratório</h1>
+  <div class="usuario" id="usuario">Carregando…</div>
+</header>
+<div id="avisos"></div>
+<nav class="abas">
+  <button id="abaAgenda" class="ativa" onclick="mostrarAba('agenda')">Agenda</button>
+  <button id="abaMinhas" onclick="mostrarAba('minhas')">Minhas reservas</button>
+  <button id="abaAdmin" style="display:none" onclick="mostrarAba('admin')">Administração</button>
+</nav>
+<main>
+  <section id="secAgenda">
+    <div class="barra">
+      <button class="btn" id="btnTurno" onclick="mudarVista('turno')">Bancadas e capelas (turno)</button>
+      <button class="btn" id="btnHora" onclick="mudarVista('hora')">Equipamentos (hora)</button>
+    </div>
+    <div class="barra">
+      <button class="btn" id="semAnt" onclick="mudarSemana(-7)" title="Semana anterior">◀</button>
+      <span class="titulo" id="tituloSemana"></span>
+      <button class="btn" id="semProx" onclick="mudarSemana(7)" title="Próxima semana">▶</button>
+      <button class="btn" onclick="irPara(E.ini.hoje)">Hoje</button>
+      <input type="date" id="irData" class="btn" onchange="irPara(this.value)" title="Ir para a semana de uma data">
+    </div>
+    <div class="barra" id="diasHora" style="display:none"></div>
+    <div class="grade" id="grade"><div class="carregando">Carregando…</div></div>
+    <div class="legenda">
+      <span class="lg-livre">Livre (toque para reservar)</span><span class="lg-minha">Sua reserva</span>
+      <span class="lg-oc">Reservado (aguardando check-in)</span><span class="lg-pres">Em uso ✓</span><span class="lg-bl">Bloqueado</span>
+    </div>
+    <p id="notaAntecedencia" style="font-size:12px;color:#6b6b6b"></p>
+  </section>
+  <section id="secMinhas" style="display:none">
+    <div class="situacao" id="situacao"></div>
+    <div id="listaMinhas"><div class="carregando">Carregando…</div></div>
+  </section>
+  <section id="secAdmin" style="display:none">
+    <div id="painelAdmin"><div class="carregando">Carregando…</div></div>
+  </section>
+</main>
+
+<div class="modal-fundo" id="fundo" onclick="if(event.target===this) fecharModal()">
+  <div class="modal" id="modal"></div>
+</div>
+<div id="toast"></div>
+
+<script>
+  const DIAS = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  const ROTULO_STATUS = { ATIVA:'aguardando check-in', PRESENTE:'check-in feito', CANCELADA:'cancelada', FALTA:'falta', ABONADA:'falta abonada' };
+  const E = { ini:null, segunda:null, vista:'turno', dia:null, semana:null, minhas:[], admin:null };
+
+  function chamar(fn) {
+    const args = Array.prototype.slice.call(arguments, 1);
+    return new Promise((ok, falha) => {
+      google.script.run.withSuccessHandler(ok).withFailureHandler(falha)[fn].apply(null, args);
+    });
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function partes(s) { return s.split('-').map(Number); }
+  function addDias(s, n) { const p = partes(s); return new Date(Date.UTC(p[0], p[1]-1, p[2]+n)).toISOString().slice(0,10); }
+  function dow(s) { const p = partes(s); return new Date(Date.UTC(p[0], p[1]-1, p[2])).getUTCDay(); }
+  function segundaDe(s) { const w = dow(s); return addDias(s, w === 0 ? 1 : (w === 6 ? 2 : 1 - w)); }
+  function br(s) { const p = s.split('-'); return p[2] + '/' + p[1]; }
+  function brAno(s) { const p = s.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+  function brLongo(s) { return DIAS[dow(s)] + ' ' + br(s); }
+  function msgErro(e) { return (e && e.message ? e.message : String(e)).replace(/^Error:\s*/, ''); }
+  function admin() { return E.ini && E.ini.usuario.admin; }
+  function recurso(id) { return E.ini.recursos.find(r => r.id === id); }
+
+  function toast(txt, erro) {
+    const t = document.getElementById('toast');
+    t.textContent = txt; t.className = erro ? 'erro' : ''; t.style.display = 'block';
+    clearTimeout(toast.t); toast.t = setTimeout(() => t.style.display = 'none', erro ? 7000 : 4500);
+  }
+
+  async function iniciar() {
+    try {
+      E.ini = await chamar('getInicial');
+    } catch (e) {
+      document.getElementById('usuario').textContent = '';
+      document.getElementById('grade').innerHTML = '<div class="carregando">' + esc(msgErro(e)) + '</div>';
+      return;
+    }
+    const u = E.ini.usuario;
+    document.getElementById('nomeLab').textContent = E.ini.nomeLab;
+    document.getElementById('usuario').innerHTML = esc(u.nome || u.email) + (u.admin ? '<span class="admin-badge">administração</span>' : '');
+    if (u.admin) document.getElementById('abaAdmin').style.display = '';
+    let av = '';
+    if (!u.cadastrado) av += '<div class="aviso erro">Seu e-mail (' + esc(u.email) + ') não está cadastrado. Você pode ver a agenda, mas não reservar. Procure a equipe técnica.</div>';
+    const s = E.ini.situacao;
+    if (s && s.suspensoAte && !u.admin) av += '<div class="aviso erro">Reservas suspensas até ' + esc(br(s.suspensoAte)) + ' (' + s.faltas + ' faltas no semestre).</div>';
+    else if (s && s.faltas > 0 && !u.admin) av += '<div class="aviso info">Você tem ' + s.faltas + ' falta(s) no semestre. Limite: ' + s.limite + '.</div>';
+    document.getElementById('avisos').innerHTML = av;
+    document.getElementById('notaAntecedencia').textContent = u.admin
+      ? 'Administração: reservas até ' + brAno(E.ini.maxData) + '.'
+      : 'Reservas abertas até ' + brAno(E.ini.maxData) + ' (' + E.ini.antecedencia + ' dias de antecedência). Datas posteriores podem ser consultadas, mas ainda não reservadas.';
+    const irData = document.getElementById('irData');
+    irData.min = E.ini.hoje; irData.max = E.ini.maxVer;
+    if (!E.ini.recursos.some(r => !r.turno)) document.getElementById('btnHora').style.display = 'none';
+    if (!E.ini.recursos.some(r => r.turno)) E.vista = 'hora';
+    E.segunda = segundaDe(E.ini.hoje);
+    E.dia = (dow(E.ini.hoje) >= 1 && dow(E.ini.hoje) <= 5) ? E.ini.hoje : E.segunda;
+    await carregarSemana();
+  }
+
+  async function carregarSemana() {
+    document.getElementById('grade').innerHTML = '<div class="carregando">Carregando…</div>';
+    try {
+      E.semana = await chamar('getSemana', E.segunda);
+    } catch (e) {
+      document.getElementById('grade').innerHTML = '<div class="carregando">' + esc(msgErro(e)) + '</div>';
+      return;
+    }
+    if (E.semana.dias.indexOf(E.dia) < 0) E.dia = E.semana.dias.find(d => d >= E.ini.hoje) || E.semana.dias[0];
+    desenhar();
+  }
+
+  function mudarSemana(n) { E.segunda = addDias(E.segunda, n); E.dia = null; carregarSemana(); }
+  function irPara(d) {
+    if (!d) return;
+    if (d < E.ini.hoje) d = E.ini.hoje;
+    if (d > E.ini.maxVer) d = E.ini.maxVer;
+    E.segunda = segundaDe(d); E.dia = (dow(d) >= 1 && dow(d) <= 5) ? d : E.segunda;
+    carregarSemana();
+  }
+  function mudarVista(v) { E.vista = v; desenhar(); }
+  function mudarDia(d) { E.dia = d; desenhar(); }
+
+  /** Colunas da grade: turnos (Manhã/Tarde) ou horas (união dos blocos de todos os equipamentos). */
+  function colunas(recursos) {
+    if (E.vista === 'turno') return ['Manhã', 'Tarde'].map(r => ({ rotulo: r }));
+    const mapa = {};
+    recursos.forEach(rec => rec.slots.forEach(s => { mapa[s.inicio] = s.rotulo; }));
+    return Object.keys(mapa).sort().map(i => ({ inicio: i, rotulo: mapa[i] }));
+  }
+  function slotDe(rec, col) {
+    return E.vista === 'turno' ? rec.slots.find(s => s.rotulo === col.rotulo) : rec.slots.find(s => s.inicio === col.inicio);
+  }
+
+  function desenhar() {
+    const dias = E.semana.dias;
+    document.getElementById('tituloSemana').textContent = br(dias[0]) + ' a ' + brAno(dias[4]);
+    document.getElementById('semAnt').disabled = E.segunda <= segundaDe(E.ini.hoje);
+    document.getElementById('semProx').disabled = addDias(E.segunda, 7) > E.ini.maxVer;
+    document.getElementById('btnTurno').className = 'btn' + (E.vista === 'turno' ? ' sel' : '');
+    document.getElementById('btnHora').className = 'btn' + (E.vista === 'hora' ? ' sel' : '');
+
+    const mapa = {};
+    E.semana.reservas.forEach(r => { mapa[r.recursoId + '|' + r.data + '|' + r.inicio] = r; });
+    const recursos = E.ini.recursos.filter(r => E.vista === 'turno' ? r.turno : !r.turno);
+    const cols = colunas(recursos);
+    const diasHora = document.getElementById('diasHora');
+    let h = '<table>';
+
+    if (E.vista === 'turno') {
+      diasHora.style.display = 'none';
+      h += '<tr><th class="rec" rowspan="2">Recurso</th>' + dias.map(d => '<th colspan="' + cols.length + '">' + brLongo(d) + '</th>').join('') + '</tr>';
+      h += '<tr>' + dias.map(() => cols.map(c => '<th>' + c.rotulo + '</th>').join('')).join('') + '</tr>';
+      recursos.forEach(rec => {
+        h += '<tr><td class="rec" title="' + esc(rec.obs) + '">' + esc(rec.nome) + '</td>';
+        dias.forEach(d => cols.forEach(c => { h += celula(rec, d, slotDe(rec, c), mapa); }));
+        h += '</tr>';
+      });
+    } else {
+      diasHora.style.display = 'flex';
+      diasHora.innerHTML = dias.map(d => '<button class="btn' + (d === E.dia ? ' sel' : '') + '" onclick="mudarDia(\'' + d + '\')">' + brLongo(d) + '</button>').join('');
+      h += '<tr><th class="rec">' + brLongo(E.dia) + '</th>' + cols.map(c => '<th>' + c.rotulo + '</th>').join('') + '</tr>';
+      recursos.forEach(rec => {
+        h += '<tr><td class="rec" title="' + esc(rec.obs) + '">' + esc(rec.nome) + '</td>';
+        cols.forEach(c => { h += celula(rec, E.dia, slotDe(rec, c), mapa); });
+        h += '</tr>';
+      });
+    }
+    h += '</table>';
+    document.getElementById('grade').innerHTML = recursos.length ? h : '<div class="carregando">Nenhum recurso nesta categoria.</div>';
+  }
+
+  function celula(rec, data, slot, mapa) {
+    if (!slot) return '<td class="cel indisp" title="Fora do horário deste recurso">–</td>';
+    const bloq = E.semana.bloqueados[rec.id + '|' + data];
+    if (bloq) return '<td class="cel bloq" title="' + esc(bloq) + '">' + esc(bloq.length > 14 ? bloq.slice(0, 13) + '…' : bloq) + '</td>';
+    const r = mapa[rec.id + '|' + data + '|' + slot.inicio];
+    if (r) {
+      let cls = r.status === 'PRESENTE' ? 'presente' : (r.minha ? 'minha' : 'ocupada');
+      if (r.minha && r.status === 'PRESENTE') cls = 'minha presente';
+      const clicavel = r.minha || admin();
+      if (clicavel) cls += ' admin-clic';
+      const noite = /PERNOITE/.test(r.obs || '') ? ' ☾' : '';
+      const titulo = r.nome + (r.obs ? ' – ' + r.obs : '') + ' (' + (ROTULO_STATUS[r.status] || r.status) + ')';
+      const click = clicavel ? ' onclick="abrirReservaExistente(\'' + r.id + '\')"' : '';
+      return '<td class="cel ' + cls + '" title="' + esc(titulo) + '"' + click + '>' + esc(primeiroNome(r.nome)) + (r.status === 'PRESENTE' ? ' ✓' : '') + noite + '</td>';
+    }
+    const passou = (data + ' ' + slot.fim) <= E.semana.agora;
+    const longe = data > E.ini.maxData;
+    if (passou || !E.ini.usuario.cadastrado) return '<td class="cel indisp">–</td>';
+    if (longe) return '<td class="cel indisp" title="Reservas abrem ' + E.ini.antecedencia + ' dias antes">·</td>';
+    const curto = rec.turno && slot.rotulo === 'Tarde' && E.ini.recursos.some(o => o.turno && o.slots[1] && o.slots[1].fim > slot.fim);
+    return '<td class="cel livre" onclick="abrirReserva(\'' + rec.id + '\',\'' + data + '\',\'' + slot.inicio + '\')">livre' +
+      (curto ? '<br><small>até ' + slot.fim + '</small>' : '') + '</td>';
+  }
+
+  function primeiroNome(n) { const p = String(n || '').trim().split(/\s+/); return p.length > 1 ? p[0] + ' ' + p[p.length-1].charAt(0) + '.' : p[0]; }
+
+  function abrirModal(html) { document.getElementById('modal').innerHTML = html; document.getElementById('fundo').style.display = 'flex'; }
+  function fecharModal() { document.getElementById('fundo').style.display = 'none'; }
+
+  function programasDe(rec) {
+    return (E.ini.programas || []).filter(p => p.recurso === rec.id ||
+      (/\*$/.test(p.recurso) && rec.id.indexOf(p.recurso.slice(0, -1)) === 0));
+  }
+
+  /* ---------- Nova reserva ---------- */
+  function abrirReserva(recId, data, inicio) {
+    const rec = recurso(recId);
+    const i0 = rec.slots.findIndex(s => s.inicio === inicio);
+    const slot = rec.slots[i0];
+    E.pendente = { recId: recId, data: data, inicio: inicio };
+    let h = '<h3>Reservar ' + esc(rec.nome) + '</h3><p>' + brLongo(data) + ', a partir de ' + slot.inicio + '</p>';
+    if (rec.instrucoes) h += '<div class="instrucoes">' + esc(rec.instrucoes) + '</div>';
+    if (admin()) {
+      h += '<label for="alvo">Reservar para</label><select id="alvo">' +
+        E.ini.usuarios.map(x => '<option value="' + esc(x.email) + '"' + (x.email === E.ini.usuario.email ? ' selected' : '') + '>' + esc(x.nome) + '</option>').join('') + '</select>';
+    }
+    if (!rec.turno) {
+      const restantes = rec.slots.length - i0;
+      const progs = programasDe(rec);
+      if (progs.length) {
+        h += '<label for="prog">Programa</label><select id="prog" onchange="aplicarPrograma()"><option value="">— escolher (ou definir horas abaixo) —</option>' +
+          progs.map((p, i) => '<option value="' + i + '">' + esc(p.programa) + ' (' + p.minutos + ' min)</option>').join('') + '</select>';
+      }
+      const max = Math.max(restantes, rec.pernoite ? 24 : restantes);
+      const limite = rec.maxPorDia && !admin() ? Math.min(rec.maxPorDia, max) : max;
+      let opts = '';
+      for (let n = 1; n <= Math.min(limite, rec.pernoite ? restantes + 1 : restantes); n++) {
+        const pern = n > restantes;
+        opts += '<option value="' + n + '">' + (pern ? 'Até o fechamento + pernoite' : n + ' h') + '</option>';
+      }
+      h += '<label for="horas">Duração</label><select id="horas" onchange="mostrarFim()">' + opts + '</select><div class="resumo-fim" id="resumoFim"></div>';
+      E.pendente.progs = progs; E.pendente.restantes = restantes;
+    }
+    if (rec.turno && rec.pernoite && i0 === rec.slots.length - 1) {
+      h += '<label style="display:flex;gap:8px;align-items:center;font-size:14px;color:#222;margin:4px 0 10px"><input type="checkbox" id="pernoite" style="width:auto;margin:0"> Incubação pernoite</label>' +
+        '<p style="font-size:12px;color:#6b6b6b;margin-top:-6px">Com pernoite, a manhã do próximo dia útil fica reservada para você retirar as amostras.</p>';
+    }
+    h += '<label for="obs">Observação' + (rec.obsObrigatoria && !admin() ? ' (obrigatória: atividade e nº de amostras)' : ' (atividade, nº de amostras)') + '</label>' +
+      '<input id="obs" maxlength="200" placeholder="ex.: extração, 8 amostras">' +
+      '<p style="font-size:12px;color:#6b6b6b">Check-in obrigatório até ' + E.ini.prazoCheckin + ' min após o início. Sem check-in, a reserva é liberada e conta como falta.</p>' +
+      '<div class="acoes"><button class="btn" onclick="fecharModal()">Voltar</button><button class="btn prim" id="btnConf" onclick="confirmarReserva()">Confirmar</button></div>';
+    abrirModal(h);
+    mostrarFim();
+  }
+
+  function aplicarPrograma() {
+    const sel = document.getElementById('prog'); if (!sel || sel.value === '') return;
+    const p = E.pendente.progs[Number(sel.value)];
+    const rec = recurso(E.pendente.recId);
+    const horas = Math.ceil(p.minutos / 60);
+    const hs = document.getElementById('horas');
+    const n = horas > E.pendente.restantes && rec.pernoite ? E.pendente.restantes + 1 : horas;
+    if (horas > E.pendente.restantes && !rec.pernoite) {
+      toast('O programa (' + p.minutos + ' min) não termina antes do fechamento de ' + rec.nome + '. Escolha um horário mais cedo.', true);
+      return;
+    }
+    if (![...hs.options].some(o => Number(o.value) === n)) {
+      toast('O programa exige ' + horas + ' h, acima do limite diário deste equipamento.', true); return;
+    }
+    hs.value = String(n);
+    const obs = document.getElementById('obs');
+    if (!obs.value) obs.value = p.programa;
+    mostrarFim();
+  }
+
+  function mostrarFim() {
+    const el = document.getElementById('resumoFim'); if (!el) return;
+    const rec = recurso(E.pendente.recId);
+    const n = Number(document.getElementById('horas').value);
+    const i0 = rec.slots.findIndex(s => s.inicio === E.pendente.inicio);
+    if (n > E.pendente.restantes) el.textContent = 'Ocupa até o fechamento (' + rec.slots[rec.slots.length - 1].fim + '); a corrida segue durante a noite e a manhã do próximo dia útil fica reservada para você retirar as amostras.';
+    else el.textContent = 'Das ' + rec.slots[i0].inicio + ' às ' + rec.slots[i0 + n - 1].fim + '.';
+  }
+
+  async function confirmarReserva() {
+    const p = E.pendente; const btn = document.getElementById('btnConf');
+    const alvo = document.getElementById('alvo') ? document.getElementById('alvo').value : '';
+    const horas = document.getElementById('horas') ? Number(document.getElementById('horas').value) : 1;
+    const pernoite = !!(document.getElementById('pernoite') && document.getElementById('pernoite').checked);
+    btn.disabled = true; btn.textContent = 'Reservando…';
+    try {
+      const msg = await chamar('reservar', p.recId, p.data, p.inicio, document.getElementById('obs').value, alvo, horas, pernoite);
+      fecharModal(); toast(msg); carregarSemana();
+    } catch (e) {
+      btn.disabled = false; btn.textContent = 'Confirmar'; toast(msgErro(e), true);
+    }
+  }
+
+  /* ---------- Reserva existente (própria ou, para a administração, de qualquer pessoa) ---------- */
+  function acharReserva(id) {
+    return (E.semana && E.semana.reservas.find(x => x.id === id)) || (E.minhas || []).find(x => x.id === id) ||
+           (E.admin && E.admin.faltas.find(x => x.id === id));
+  }
+
+  function abrirReservaExistente(id) {
+    const r = acharReserva(id); if (!r) return;
+    const b = [];
+    if (r.podeCheckin) b.push('<button class="btn prim" onclick="acao(\'checkin\',\'' + r.id + '\')">' + (r.minha ? 'Fazer check-in' : 'Registrar check-in') + '</button>');
+    if (r.podeMover) b.push('<button class="btn" onclick="abrirMover(\'' + r.id + '\')">Mover / alterar</button>');
+    if (r.podeMarcarFalta) b.push('<button class="btn perigo" onclick="confirmar(\'registrarFalta\',\'' + r.id + '\',\'Registrar falta para ' + esc(String(r.nome).replace(/[\'"\\]/g, '')) + '? O horário será liberado e a falta contará para a suspensão.\')">Registrar falta</button>');
+    if (r.podeCancelar) b.push('<button class="btn perigo" onclick="confirmar(\'cancelar\',\'' + r.id + '\',\'Cancelar esta reserva? Não conta como falta.\')">Cancelar reserva</button>');
+    if (r.podeAbonar) b.push('<button class="btn" onclick="acao(\'abonar\',\'' + r.id + '\')">Abonar falta</button>');
+    b.push('<button class="btn" onclick="fecharModal()">Fechar</button>');
+    const estado = r.status === 'ATIVA' ? 'Aguardando check-in (até ' + r.prazoCheckin + ').' : (ROTULO_STATUS[r.status] || r.status);
+    abrirModal('<h3>' + esc(r.recurso) + '</h3><p>' + brLongo(r.data) + ', ' + r.inicio + '–' + r.fim + '</p>' +
+      (r.minha ? '' : '<p><b>' + esc(r.nome) + '</b>' + (r.email ? ' · ' + esc(r.email) : '') + '</p>') +
+      (r.obs ? '<p>' + esc(r.obs) + '</p>' : '') + '<p style="color:#6b6b6b">' + esc(estado) + '</p>' +
+      '<div class="acoes">' + b.join('') + '</div>');
+  }
+
+  function confirmar(fn, id, texto) {
+    abrirModal('<p>' + texto + '</p><div class="acoes"><button class="btn" onclick="abrirReservaExistente(\'' + id + '\')">Voltar</button>' +
+      '<button class="btn perigo" onclick="acao(\'' + fn + '\',\'' + id + '\')">Confirmar</button></div>');
+  }
+
+  async function acao(fn, id) {
+    try { const msg = await chamar(fn, id); fecharModal(); toast(msg); atualizarTudo(); }
+    catch (e) { toast(msgErro(e), true); }
+  }
+
+  function abrirMover(id) {
+    const r = acharReserva(id);
+    const recs = E.ini.recursos;
+    abrirModal('<h3>Mover reserva de ' + esc(r.nome) + '</h3>' +
+      '<p style="font-size:13px">Atual: ' + esc(r.recurso) + ', ' + brLongo(r.data) + ', ' + r.inicio + '–' + r.fim + '</p>' +
+      '<label for="mvRec">Recurso</label><select id="mvRec" onchange="opcoesHorario()">' +
+      recs.map(x => '<option value="' + x.id + '"' + (x.id === r.recursoId ? ' selected' : '') + '>' + esc(x.nome) + '</option>').join('') + '</select>' +
+      '<label for="mvData">Data</label><input type="date" id="mvData" value="' + r.data + '" min="' + E.ini.hoje + '" max="' + E.ini.maxData + '">' +
+      '<label for="mvHora">Horário</label><select id="mvHora"></select>' +
+      '<p style="font-size:12px;color:#6b6b6b">Cada bloco de hora é uma reserva; para mudar a duração, cancele blocos ou reserve outros. A pessoa recebe e-mail com a alteração.</p>' +
+      '<div class="acoes"><button class="btn" onclick="abrirReservaExistente(\'' + id + '\')">Voltar</button>' +
+      '<button class="btn prim" onclick="confirmarMover(\'' + id + '\')">Mover</button></div>');
+    E.movendo = r;
+    opcoesHorario();
+  }
+  function opcoesHorario() {
+    const rec = recurso(document.getElementById('mvRec').value);
+    const atual = E.movendo;
+    document.getElementById('mvHora').innerHTML = rec.slots.map(s =>
+      '<option value="' + s.inicio + '"' + (s.inicio === atual.inicio ? ' selected' : '') + '>' + s.rotulo + ' (' + s.inicio + '–' + s.fim + ')</option>').join('');
+  }
+  async function confirmarMover(id) {
+    try {
+      const msg = await chamar('mover', id, document.getElementById('mvRec').value, document.getElementById('mvData').value, document.getElementById('mvHora').value);
+      fecharModal(); toast(msg); atualizarTudo();
+    } catch (e) { toast(msgErro(e), true); }
+  }
+
+  function atualizarTudo() {
+    if (document.getElementById('secMinhas').style.display !== 'none') carregarMinhas();
+    else if (document.getElementById('secAdmin').style.display !== 'none') carregarAdmin();
+    else carregarSemana();
+  }
+
+  function mostrarAba(a) {
+    ['agenda', 'minhas', 'admin'].forEach(x => {
+      const id = x.charAt(0).toUpperCase() + x.slice(1);
+      document.getElementById('sec' + id).style.display = x === a ? '' : 'none';
+      document.getElementById('aba' + id).className = x === a ? 'ativa' : '';
+    });
+    if (a === 'agenda') carregarSemana(); else if (a === 'minhas') carregarMinhas(); else carregarAdmin();
+  }
+
+  function cartao(r, mostrarNome) {
+    let botoes = '';
+    if (r.podeCheckin) botoes += '<button class="btn prim" onclick="acao(\'checkin\',\'' + r.id + '\')">Check-in</button> ';
+    if (r.podeCancelar) botoes += '<button class="btn perigo" onclick="confirmar(\'cancelar\',\'' + r.id + '\',\'Cancelar esta reserva?\')">Cancelar</button> ';
+    if (r.podeAbonar) botoes += '<button class="btn" onclick="acao(\'abonar\',\'' + r.id + '\')">Abonar</button>';
+    return '<div class="cartao"><div class="info"><b>' + (mostrarNome ? esc(r.nome) + ' · ' : '') + esc(r.recurso) + '</b><small>' + brLongo(r.data) + ', ' + r.inicio + '–' + r.fim +
+      (r.obs ? ' · ' + esc(r.obs) : '') + '</small></div><div><span class="tag ' + r.status + '">' + (ROTULO_STATUS[r.status] || r.status) + '</span> ' + botoes + '</div></div>';
+  }
+
+  async function carregarMinhas() {
+    const lista = document.getElementById('listaMinhas');
+    lista.innerHTML = '<div class="carregando">Carregando…</div>';
+    let d;
+    try { d = await chamar('getMinhas'); } catch (e) { lista.innerHTML = '<div class="carregando">' + esc(msgErro(e)) + '</div>'; return; }
+    E.minhas = d.reservas;
+    const s = d.situacao;
+    document.getElementById('situacao').innerHTML = s
+      ? 'Faltas no semestre: <b>' + s.faltas + '</b> de ' + s.limite + (s.suspensoAte ? ' · <b style="color:#b3261e">reservas suspensas até ' + br(s.suspensoAte) + '</b>' : '')
+      : 'Cadastro não encontrado.';
+    const proximas = d.reservas.filter(r => r.data >= d.hoje && (r.status === 'ATIVA' || r.status === 'PRESENTE'));
+    const historico = d.reservas.filter(r => proximas.indexOf(r) < 0).reverse();
+    lista.innerHTML = '<h3 class="secao">Próximas</h3>' + (proximas.length ? proximas.map(r => cartao(r)).join('') : '<div class="vazio">Nenhuma reserva futura.</div>') +
+      '<h3 class="secao">Últimos 30 dias</h3>' + (historico.length ? historico.map(r => cartao(r)).join('') : '<div class="vazio">Sem histórico.</div>');
+  }
+
+  async function carregarAdmin() {
+    const p = document.getElementById('painelAdmin');
+    p.innerHTML = '<div class="carregando">Carregando…</div>';
+    try { E.admin = await chamar('getAdmin'); } catch (e) { p.innerHTML = '<div class="carregando">' + esc(msgErro(e)) + '</div>'; return; }
+    const a = E.admin;
+    let h = '<p style="font-size:13px;color:#6b6b6b">Na Agenda: toque numa célula <b>livre</b> para reservar em nome de alguém (escolha a pessoa em “Reservar para”); toque numa <b>reserva</b> para mover, registrar check-in, registrar falta ou cancelar.</p>';
+    h += '<h3 class="secao">Situação por usuário (semestre desde ' + brAno(a.desde) + ')</h3>';
+    h += a.situacoes.length
+      ? '<table class="lista"><tr><th>Nome</th><th>Faltas</th><th>Situação</th></tr>' + a.situacoes.map(s =>
+          '<tr><td>' + esc(s.nome) + '</td><td>' + s.faltas + ' / ' + s.limite + '</td><td>' +
+          (s.suspensoAte ? '<b style="color:#b3261e">suspenso(a) até ' + br(s.suspensoAte) + '</b>' : 'liberado(a)') + '</td></tr>').join('') + '</table>'
+      : '<div class="vazio">Nenhuma falta no semestre.</div>';
+    h += '<h3 class="secao">Faltas do semestre</h3>';
+    h += a.faltas.length ? a.faltas.map(r => cartao(r, true)).join('') : '<div class="vazio">Nenhuma falta registrada.</div>';
+    p.innerHTML = h;
+  }
+
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape') fecharModal(); });
+  iniciar();
+</script>
+</body>
+</html>

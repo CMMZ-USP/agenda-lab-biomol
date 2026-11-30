@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Se você usar este material, por favor cite-o como indicado abaixo."
+title: "Agenda do Laboratório de Biologia Molecular (MZUSP)"
+abstract: "Sistema de agendamento de bancadas e equipamentos em Google Apps Script, com check-in, liberação automática de reservas sem uso, controle de faltas e relatório anual de uso."
+type: software
+authors:
+  - family-names: "Prado"
+    given-names: "Joyce Rodrigues do"
+    orcid: "https://orcid.org/0000-0000-0000-0000"
+    affiliation: "Centro de Museômica, Museu de Zoologia da Universidade de São Paulo (CMMZ-USP)"
+version: "1.1.0"
+date-released: "2026-11-30"
+license: MIT
+repository-code: "https://github.com/CMMZ-USP/agenda-lab-biomol"
+keywords:
+  - laboratory management
+  - equipment booking
+  - Google Apps Script
+  - CMMZ-USP
