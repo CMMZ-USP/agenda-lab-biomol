@@ -29,7 +29,7 @@ O sistema tem duas partes, ambas no Google Workspace da USP:
 
 | Parte                                    | O que é                                                                                                                    | Quem usa                            |
 |------------------------------------------|----------------------------------------------------------------------------------------------------------------------------|-------------------------------------|
-| **App da agenda** (\[LINK DO APP\])      | A página onde se reserva, cancela e faz check-in. Funciona no computador e no celular.                                     | Alunos e equipe técnica             |
+| **App da agenda** ([link da agenda](https://script.google.com/a/macros/usp.br/s/AKfycbxcj4eBO2vm6-idDQ5gsNyZZc1hlibFsbB1OWH3oRg-swSXcvBeYPP3xCTYcdtvu7TQ/exec))      | A página onde se reserva, cancela e faz check-in. Funciona no computador e no celular.                                     | Alunos e equipe técnica             |
 | **Planilha "Sistema Agenda Lab Biomol"** | Onde ficam os dados (reservas, usuários, equipamentos, feriados, regras) e o histórico. É também o painel de configuração. | Só a equipe técnica e a coordenação |
 
 Um processo automático roda a cada 10 minutos. Ele envia os lembretes por e-mail e libera as reservas sem check-in. Os e-mails saem pela conta da Joyce, com o nome do laboratório como remetente.
@@ -38,7 +38,7 @@ Um processo automático roda a cada 10 minutos. Ele envia os lembretes por e-mai
 
 ### 2.1 App
 
-1.  Abra \[LINK DO APP\] no navegador, no computador ou no celular.
+1.  Abra [link da agenda](https://script.google.com/a/macros/usp.br/s/AKfycbxcj4eBO2vm6-idDQ5gsNyZZc1hlibFsbB1OWH3oRg-swSXcvBeYPP3xCTYcdtvu7TQ/exec) no navegador, no computador ou no celular.
 2.  Entre com a conta **@usp.br**.
 3.  Se o seu e-mail estiver cadastrado como **admin** na aba Usuarios, aparecem o selo "administração" ao lado do seu nome e uma terceira aba, **Administração**.
 
@@ -366,7 +366,7 @@ As atualizações de código são feitas pela Joyce. Depois de uma atualização
 
 O QR code permite ao usuário fazer o check-in lendo o código com a câmera do celular, ao lado do equipamento.
 
-1.  Monte o endereço de cada recurso: \[LINK DO APP\]?q=ID. Exemplo: \[LINK DO APP\]?q=TERMO1.
+1.  Monte o endereço de cada recurso: `https://script.google.com/a/macros/usp.br/s/AKfycbxcj4eBO2vm6-idDQ5gsNyZZc1hlibFsbB1OWH3oRg-swSXcvBeYPP3xCTYcdtvu7TQ/exec?q=ID`. Exemplo: `https://script.google.com/a/macros/usp.br/s/AKfycbxcj4eBO2vm6-idDQ5gsNyZZc1hlibFsbB1OWH3oRg-swSXcvBeYPP3xCTYcdtvu7TQ/exec?q=TERMO1`.
 2.  Gere um QR code com esse endereço em qualquer gerador gratuito.
 3.  Imprima com o nome do equipamento e fixe junto a ele.
 

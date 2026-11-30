@@ -6,7 +6,7 @@ As reservas de bancadas, capelas e equipamentos do laboratório passam a ser fei
 
 ## Resumo em 6 pontos
 
-1.  Acesse **\[LINK DO APP\]** com sua conta **@usp.br**.
+1.  Acesse **[link da agenda](https://script.google.com/a/macros/usp.br/s/AKfycbxcj4eBO2vm6-idDQ5gsNyZZc1hlibFsbB1OWH3oRg-swSXcvBeYPP3xCTYcdtvu7TQ/exec)** com sua conta **@usp.br**.
 2.  Reserve com até **7 dias** de antecedência, apenas em dias úteis, até as **16h**.
 3.  Faça o **check-in** entre 30 minutos antes e **60 minutos depois** do início: pelo e-mail de lembrete, pelo app ou pelo QR code do equipamento.
 4.  Sem check-in, a reserva é liberada para os colegas e conta como **falta**.
@@ -15,7 +15,7 @@ As reservas de bancadas, capelas e equipamentos do laboratório passam a ser fei
 
 ## 1. Primeiro acesso
 
-1.  Abra \[LINK DO APP\] no computador ou no celular. Vale salvar o link nos favoritos ou na tela inicial do celular.
+1.  Abra [link da agenda](https://script.google.com/a/macros/usp.br/s/AKfycbxcj4eBO2vm6-idDQ5gsNyZZc1hlibFsbB1OWH3oRg-swSXcvBeYPP3xCTYcdtvu7TQ/exec) no computador ou no celular. Vale salvar o link nos favoritos ou na tela inicial do celular.
 2.  Entre com a sua conta **@usp.br**. Contas pessoais (Gmail) não funcionam.
 3.  Seu nome aparece no alto da tela.
 

@@ -4,7 +4,7 @@ Reservas de bancadas, capelas e equipamentos do Laboratório de Biologia Molecul
 
 ## Acesse a agenda
 
-**➜ [LINK DO APP]**
+**➜ [Abrir a agenda](https://script.google.com/a/macros/usp.br/s/AKfycbxcj4eBO2vm6-idDQ5gsNyZZc1hlibFsbB1OWH3oRg-swSXcvBeYPP3xCTYcdtvu7TQ/exec)**
 
 Entre com a sua conta **@usp.br**. A agenda funciona no computador e no celular; não é preciso instalar nada.
 
