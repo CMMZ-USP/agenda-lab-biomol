@@ -24,6 +24,17 @@
         "name": "Museu de Zoologia da Universidade de São Paulo",
         "@id": "https://ror.org/036rp1748"
       }
+    },
+    {
+      "@type": "Person",
+      "givenName": "Gabriela Procópio",
+      "familyName": "Camacho",
+      "@id": "https://orcid.org/0000-0002-8792-7719",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Museu de Zoologia da Universidade de São Paulo",
+        "@id": "https://ror.org/036rp1748"
+      }
     }
   ],
   "funding": [

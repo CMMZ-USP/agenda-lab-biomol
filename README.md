@@ -45,6 +45,7 @@ Os arquivos em `src/` são colados no editor do Apps Script da planilha (o arqui
 | Nome | Função | ORCID |
 |---|---|---|
 | Joyce Rodrigues do Prado | Concepção, especificação e validação | [0000-0002-2025-5479](https://orcid.org/0000-0002-2025-5479) |
+| Gabriela Procópio Camacho | Revisão e validação | [0000-0002-8792-7719](https://orcid.org/0000-0002-8792-7719) |
 
 ## Como citar
 
