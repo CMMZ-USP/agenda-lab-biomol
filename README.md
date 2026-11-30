@@ -20,6 +20,7 @@ Entre com a sua conta **@usp.br**. A agenda funciona no computador e no celular;
 ## Guias
 
 - [Guia do usuário](docs/guia-usuario.md): como acessar, reservar, fazer check-in, cancelar, pernoite e perguntas frequentes.
+- [Guia da equipe técnica](docs/guia-equipe-tecnica.md): rotina, ações de administração no app, planilha, tarefas periódicas e solução de problemas.
 - [Guia de instalação](docs/instalacao.md): instalação, atualização e administração do sistema (equipe técnica e responsáveis).
 
 ## Responsáveis
