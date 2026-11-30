@@ -33,7 +33,7 @@ O app mostra a aba **Administração** e libera estas ações na agenda:
 
 Os alunos veem só as próprias faltas. A agenda mostra apenas as reservas ativas e as em uso.
 
-## Atualizar da versão 1.0 para a 1.1
+## Atualizar a partir da versão 1.1
 
 1. No editor do Apps Script, substitua todo o conteúdo de `Code.gs` e de `Index` pelos arquivos novos e salve.
 2. Na planilha, recarregue a página e escolha **Agenda Lab > 1. Configurar / atualizar planilha**. Isso:
