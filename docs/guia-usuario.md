@@ -1,6 +1,6 @@
 # Guia do usuário – Agenda do Laboratório de Biologia Molecular (MZUSP)
 
-Versão 1.2 · 30/11/2026
+Versão 1.3 · 30/11/2026
 
 As reservas de bancadas, capelas e equipamentos do laboratório passam a ser feitas pelo app da agenda, e a planilha antiga deixa de valer. Este guia explica como acessar, reservar, fazer check-in e cancelar, e quais são as regras de uso.
 

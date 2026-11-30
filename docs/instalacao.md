@@ -1,6 +1,6 @@
 # Agenda do Lab de Biologia Molecular (MZUSP): guia de instalação e uso
 
-Versão 1.1, 30/11/2026. Este guia é para Joyce e para a equipe técnica.
+Versão 1.3, 30/11/2026. Este guia é para Joyce e para a equipe técnica.
 
 ## O que o sistema faz
 

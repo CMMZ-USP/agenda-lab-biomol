@@ -1,6 +1,6 @@
 # Guia da equipe técnica – Agenda do Laboratório de Biologia Molecular (MZUSP)
 
-Versão 1.2 · 30/11/2026 · Responsável pelo sistema: Joyce Prado
+Versão 1.3 · 30/11/2026 · Responsável pelo sistema: Joyce Prado
 
 Este guia explica como usar e administrar a agenda de bancadas e equipamentos. Ele está organizado por tarefa: consulte o índice e vá direto ao que precisa. Os trechos marcados com **\[A DEFINIR\]** dependem de uma decisão da coordenação do laboratório.
 

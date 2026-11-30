@@ -35,3 +35,11 @@ Centro de Museômica do Museu de Zoologia da Universidade de São Paulo (CMMZ-US
 ## Licença
 
 Documentação sob CC BY 4.0 — ver `LICENSE-docs.md`.
+
+## Histórico de versões
+
+| Versão | Data | Principais mudanças |
+|---|---|---|
+| 1.3 | 30/11/2026 | Solicitação de acesso pelo app, com aprovação pela equipe técnica |
+| 1.2 | 30/11/2026 | Modo administração, fechamento às 16h e limites por equipamento, agenda de 12 meses, regras por equipamento, termocicladores e Real Time, programas, pernoite, eletroforese em duas cubas, relatório anual |
+| 1.1 | 27/11/2026 | Primeira versão publicada: reservas por turno e por hora, check-in, lembretes, liberação automática e controle de faltas |
