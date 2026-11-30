@@ -75,6 +75,8 @@ Uma linha por protocolo: **Recurso** (ID do equipamento, por exemplo `RT`; `TERM
 
 ## Instalação do zero
 
+Os arquivos de código (`Code.gs`, `Index.html` e `appsscript.json`) não ficam neste repositório. Peça a versão atual às responsáveis pelo sistema (ver README).
+
 1. Crie uma planilha nova no Drive e abra **Extensions > Apps Script**.
 2. Cole `Code.gs`, crie o arquivo HTML `Index` e cole `Index.html`. Salve.
 3. Em Project Settings, defina o fuso horário (GMT-03:00) São Paulo.

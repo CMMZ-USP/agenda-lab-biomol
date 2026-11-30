@@ -1,64 +1,36 @@
 # Agenda do Laboratório de Biologia Molecular (MZUSP)
 
-<!-- Após a primeira release no Zenodo, substitua o badge abaixo pelo DOI real. -->
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
+Reservas de bancadas, capelas e equipamentos do Laboratório de Biologia Molecular do Museu de Zoologia da USP.
 
-> Sistema de agendamento de bancadas e equipamentos em Google Apps Script, com check-in, liberação automática de reservas sem uso, controle de faltas e relatório anual de uso.
+## Acesse a agenda
 
-*English summary: Google Apps Script booking system for shared molecular biology lab benches and equipment, with check-in, automatic release of no-show bookings, absence tracking and annual usage reports.*
+**➜ [LINK DO APP]**
 
-## Conteúdo
+Entre com a sua conta **@usp.br**. A agenda funciona no computador e no celular; não é preciso instalar nada.
 
-```
-.
-├── src/
-│   ├── Code.gs           # regras, check-in, lembretes, liberação, relatório
-│   ├── Index.html        # interface do app (agenda semanal)
-│   └── appsscript.json   # manifesto (fuso horário, acesso do app)
-├── docs/
-│   ├── instalacao.md           # instalação e atualização de versões
-│   ├── guia-equipe-tecnica.md  # guia de uso e administração (equipe técnica)
-│   └── guia-usuario.md         # guia de uso (alunos e demais usuários)
-├── CHANGELOG.md
-├── CITATION.cff
-└── codemeta.json
-```
+## Regras em 6 pontos
 
-## Como funciona
+1. Reserve com até **7 dias** de antecedência, apenas em dias úteis, até as **16h**.
+2. Faça o **check-in** entre 30 minutos antes e **60 minutos depois** do início: pelo e-mail de lembrete, pelo app ou pelo QR code do equipamento.
+3. Sem check-in, a reserva é liberada para os colegas e conta como **falta**.
+4. **3 faltas no semestre** bloqueiam novas reservas por **7 dias**.
+5. Não vai usar? **Cancele pelo app** antes do fim do prazo de check-in. Cancelar não conta falta.
+6. Dúvidas, cadastro e problemas: procure a equipe técnica do laboratório.
 
-- **App da agenda** (Apps Script publicado como app da Web, restrito ao domínio USP): os usuários reservam, cancelam e fazem check-in.
-- **Planilha Google** ligada ao script: guarda reservas, usuários, recursos, bloqueios, programas e configurações. É também o painel de administração.
-- **Gatilho a cada 10 minutos**: envia lembretes por e-mail (véspera e 60 min antes) e libera como falta as reservas sem check-in.
+## Guias
 
-Principais regras (configuráveis na aba Config): reservas por turno (bancadas, capelas, banhos) ou por hora (equipamentos); fechamento às 16h, com limite por equipamento; alunos reservam até 7 dias à frente e a equipe técnica até 1 ano; check-in de 30 min antes a 60 min depois do início; 3 faltas no semestre levam a 7 dias de suspensão; pernoite com a manhã seguinte reservada para retirada das amostras.
+- [Guia do usuário](docs/guia-usuario.md): como acessar, reservar, fazer check-in, cancelar, pernoite e perguntas frequentes.
+- [Guia de instalação](docs/instalacao.md): instalação, atualização e administração do sistema (equipe técnica e responsáveis).
 
-## Como usar
+## Responsáveis
 
-- Instalação, atualização e publicação: [`docs/instalacao.md`](docs/instalacao.md).
-- Uso pela equipe técnica: [`docs/guia-equipe-tecnica.md`](docs/guia-equipe-tecnica.md).
-- Uso pelos alunos: [`docs/guia-usuario.md`](docs/guia-usuario.md).
+| Nome | ORCID |
+|---|---|
+| Joyce Rodrigues do Prado | [0000-0002-2025-5479](https://orcid.org/0000-0002-2025-5479) |
+| Gabriela Procópio Camacho | [0000-0002-8792-7719](https://orcid.org/0000-0002-8792-7719) |
 
-Os arquivos em `src/` são colados no editor do Apps Script da planilha (o arquivo HTML deve se chamar `Index`). A cada atualização, publique uma **nova versão na implantação existente** (Deploy > Manage deployments), para não mudar o link do app.
-
-## Autoria
-
-| Nome | Função | ORCID |
-|---|---|---|
-| Joyce Rodrigues do Prado | Concepção, especificação e validação | [0000-0002-2025-5479](https://orcid.org/0000-0002-2025-5479) |
-| Gabriela Procópio Camacho | Revisão e validação | [0000-0002-8792-7719](https://orcid.org/0000-0002-8792-7719) |
-
-## Como citar
-
-Use o botão **"Cite this repository"** (gerado a partir do `CITATION.cff`)
-ou o DOI da versão utilizada.
-
-## Financiamento
-
-Desenvolvido no Centro de Museômica do Museu de Zoologia da Universidade de
-São Paulo (CMMZ-USP), com equipamentos adquiridos pelo processo
-**FAPESP nº 2022/11560-6** (EMU).
+Centro de Museômica do Museu de Zoologia da Universidade de São Paulo (CMMZ-USP), com equipamentos adquiridos pelo processo **FAPESP nº 2022/11560-6** (EMU).
 
 ## Licença
 
-Código: MIT — ver `LICENSE`.
-Documentação: CC BY 4.0 — ver `LICENSE-docs.md`.
+Documentação sob CC BY 4.0 — ver `LICENSE-docs.md`.
